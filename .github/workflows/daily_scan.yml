@@ -1,0 +1,49 @@
+name: Daily Supplier Quality Job Scan
+
+on:
+  schedule:
+    - cron: "0 3 * * *" # 08:30 India Standard Time
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run daily job scan
+        env:
+          SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+        run: python job_collector.py
+
+      - name: Commit refreshed scan data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/job_scan.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: refresh daily supplier quality job scan"
+            git push
+          else
+            echo "No job scan changes to commit."
+          fi
