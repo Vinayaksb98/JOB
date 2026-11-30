@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-11-30T12:59:24.219354+00:00",
+  "scan_window_hours": 24,
+  "jobs": [],
+  "diagnostics": [
+    "Serper skipped: SERPER_API_KEY not configured.",
+    "Remotive: 15 raw results",
+    "Adzuna skipped: ADZUNA_APP_ID / ADZUNA_APP_KEY not configured.",
+    "Accepted recent industrial Supplier Quality roles: 0",
+    "Note: Google date filtering and source publication timestamps are best-effort; verify dates on the employer page."
+  ]
+}
